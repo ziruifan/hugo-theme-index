@@ -16,7 +16,9 @@
 
     const place = (row, sum, last) => {
       const natural = height(row, sum);
-      const h = last ? Math.min(target, natural) : natural;
+      // A last row that is nearly full is stretched to the edge too; falling a few
+      // pixels short looks like a mistake. One that is far from full keeps the usual height.
+      const h = last && natural > target * 1.25 ? target : natural;
       let left = w - gap * (row.length - 1);
       row.forEach(({ el, ar }, i) => {
         const fill = h === natural && i === row.length - 1;

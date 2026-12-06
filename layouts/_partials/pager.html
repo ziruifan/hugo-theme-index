@@ -1,4 +1,4 @@
-{{/* Back link, plus previous/next links that loop through the siblings. */}}
+{{/* Back link, plus links to the previous and next siblings; none past the first or last. */}}
 {{ $n := len .pages }}
 {{ $i := 0 }}
 {{ range $k, $p := .pages }}{{ if eq $p.RelPermalink $.page.RelPermalink }}{{ $i = $k }}{{ end }}{{ end }}
@@ -6,8 +6,8 @@
 <a href="{{ .page.Parent.RelPermalink }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2.5L4.5 7 9 11.5"/></svg>{{ .page.Parent.LinkTitle }}</a>
 {{ if gt $n 1 }}
 <div>
-{{ with index .pages (mod (add $i $n -1) $n) }}<a href="{{ .RelPermalink }}" aria-label="{{ $.prev }}: {{ .LinkTitle }}">{{ .LinkTitle }}<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 9L7 4.5 11.5 9"/></svg></a>{{ end }}
-{{ with index .pages (mod (add $i 1) $n) }}<a href="{{ .RelPermalink }}" aria-label="{{ $.next }}: {{ .LinkTitle }}">{{ .LinkTitle }}<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5L7 9.5 11.5 5"/></svg></a>{{ end }}
+{{ if gt $i 0 }}{{ with index .pages (sub $i 1) }}<a href="{{ .RelPermalink }}" aria-label="{{ $.prev }}: {{ .LinkTitle }}">{{ .LinkTitle }}<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 9L7 4.5 11.5 9"/></svg></a>{{ end }}{{ end }}
+{{ if lt $i (sub $n 1) }}{{ with index .pages (add $i 1) }}<a class="next" href="{{ .RelPermalink }}" aria-label="{{ $.next }}: {{ .LinkTitle }}">{{ .LinkTitle }}<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5L7 9.5 11.5 5"/></svg></a>{{ end }}{{ end }}
 </div>
 {{ end }}
 </nav>
