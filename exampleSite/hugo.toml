@@ -15,9 +15,13 @@ quality = 85
 [languages.en]
 languageName = "English"
 weight = 1
+[languages.en.params]
+description = "[One sentence about you and your work, shown in search results.]"
 
 [languages.zh]
 title = "你的名字"
 languageName = "中文"
 languageCode = "zh-Hans"
 weight = 2
+[languages.zh.params]
+description = "[一句话介绍你和你的作品，显示在搜索结果中。]"

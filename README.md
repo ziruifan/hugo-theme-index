@@ -28,7 +28,9 @@ The home page and menu list every category, then pages such as About, then langu
 
 **Project with appendices:** name the project file `_index.md` instead of `index.md`, then add `appendix-1.md`, or `appendix-1/index.md` if it has figures. They are listed at the end of the project page; set `appendixList: false` in the project's front matter (or in `[params]` for the whole site) to hide the list. In an appendix, each `##` heading starts a section, and that section's images sit beside it. Write captions as `![description](figure.jpg "Caption")`.
 
-**Translations:** add the language code to the filename, e.g. `index.zh.md`. Translate your name with `title` under that language in `hugo.toml`. English and Chinese labels are included.
+**Translations:** add the language code to the filename, e.g. `index.zh.md`. Translate your name with `title` under that language in `hugo.toml`.
+
+**Search results:** each page is described by the start of its text. Set `description` in a page's front matter to write your own. Pages without text, such as the home page and categories, use the site's `description`, set under `[languages.<code>.params]` in `hugo.toml`. English and Chinese labels are included.
 
 **Photo rows:** by default every photo gets its own full-width row. To arrange them yourself, list the rows in the project's front matter:
 
