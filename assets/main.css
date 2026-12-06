@@ -34,12 +34,19 @@ body {
 a { color: inherit; text-decoration: none; }
 p a, figcaption a, .appendices a { text-decoration: underline 1px; text-underline-offset: 0.2em; }
 button { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
-img { display: block; width: 100%; height: auto; }
+img { display: block; width: 100%; height: auto; transition: opacity 0.4s ease; }
+.js img:not(.loaded) { opacity: 0; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 h1 { margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
 figure { margin: 0; }
 figcaption { padding-top: 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .muted { color: var(--muted); }
+
+/* Fade between pages, in browsers that support it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-group(root) { animation-duration: 0.25s; }
 
 /* Header and menu */
 header {
@@ -65,7 +72,11 @@ body:has(#menu:popover-open) main { display: none; }
   overflow: visible;
   background: var(--bg);
   color: inherit;
+  opacity: 0;
+  transition: opacity 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
 }
+#menu:popover-open { opacity: 1; }
+@starting-style { #menu:popover-open { opacity: 0; } }
 
 /* Home and menu list */
 .index {
@@ -149,8 +160,12 @@ body:has(#menu:popover-open) main { display: none; }
   cursor: zoom-out;
   touch-action: pinch-zoom;
 }
-.lightbox:popover-open { display: flex; align-items: center; justify-content: center; }
-.lightbox img { width: min(96%, 96svh * var(--ar)); }
+.lightbox { opacity: 0; transition: opacity 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
+.lightbox:popover-open { display: flex; align-items: center; justify-content: center; opacity: 1; }
+@starting-style { .lightbox:popover-open { opacity: 0; } }
+.lightbox img { width: min(96%, 96svh * var(--ar)); scale: 0.98; transition: scale 0.2s ease, opacity 0.4s ease; }
+.lightbox:popover-open img { scale: 1; }
+@starting-style { .lightbox:popover-open img { scale: 0.98; } }
 :root:has(.lightbox:popover-open) { overflow: hidden; }
 .appendices { padding: 48px var(--side) 0; font-size: var(--body); line-height: 1.65; }
 .appendices ul { margin: 0; padding: 0; list-style: none; }
@@ -207,4 +222,9 @@ body:has(#menu:popover-open) main { display: none; }
 @media (max-width: 599.98px) {
   .about { padding: 16px var(--side) 48px; }
   .about h1 { font-size: 22px; }
+}
+
+/* No motion for visitors who asked for less */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; }
 }
