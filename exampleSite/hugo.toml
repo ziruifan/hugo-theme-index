@@ -1,0 +1,23 @@
+baseURL = "https://example.org/"
+title = "Your Name"
+theme = "hugo-theme-index"
+themesDir = "../.."
+disableKinds = ["taxonomy", "term"]
+defaultContentLanguage = "en"
+
+# Publish only the resized photos, not the originals.
+[cascade.build]
+publishResources = false
+
+[imaging]
+quality = 85
+
+[languages.en]
+languageName = "English"
+weight = 1
+
+[languages.zh]
+title = "你的名字"
+languageName = "中文"
+languageCode = "zh-Hans"
+weight = 2

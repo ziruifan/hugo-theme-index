@@ -1,0 +1,15 @@
+{{/* Image resource -> upright, resized copies and the aspect ratio. */}}
+{{ $img := . }}
+{{ $small := .Filter images.AutoOrient (images.Process "resize 480x webp") }}
+{{ $turned := ne (gt .Width .Height) (gt $small.Width $small.Height) }}
+{{ $width := cond $turned .Height .Width }}
+{{ $height := cond $turned .Width .Height }}
+{{ $srcset := slice (printf "%s 480w" $small.RelPermalink) }}
+{{ $src := $small }}
+{{ range slice 960 1440 2048 2880 }}
+  {{ if le . $width }}
+    {{ $src = $img.Filter images.AutoOrient (images.Process (printf "resize %dx webp" .)) }}
+    {{ $srcset = $srcset | append (printf "%s %dw" $src.RelPermalink .) }}
+  {{ end }}
+{{ end }}
+{{ return dict "ar" (math.Round (mul 1000 (div (float $width) $height)) | mul 0.001) "width" $width "height" $height "src" $src.RelPermalink "srcset" (delimit $srcset ", ") }}

@@ -1,0 +1,8 @@
+menu = "Menu"
+photo = "Photo {{ . }}"
+closePhoto = "Close photo"
+prevProject = "Previous project"
+nextProject = "Next project"
+prevAppendix = "Previous appendix"
+nextAppendix = "Next appendix"
+appendices = "Appendices"

@@ -1,0 +1,8 @@
+{{/* The image that stands for a page: its `cover`, else its first image, else its first child's. */}}
+{{ $cover := (where (.Resources.ByType "image") "MediaType.SubType" "ne" "svg").GetMatch (.Params.cover | default "**") }}
+{{ if and (not $cover) .IsNode }}
+  {{ range .Pages }}
+    {{ with partial "cover.html" . }}{{ $cover = . }}{{ break }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $cover }}

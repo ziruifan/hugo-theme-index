@@ -1,0 +1,18 @@
+<article class="appendix">
+{{ partial "heading.html" (dict "page" . "date" .Parent.Date) }}
+{{/* Each h2 starts a section; its figures go in their own column. */}}
+{{ $parts := split .Content `<div class="footnotes"` }}
+{{ range $i, $s := split (index $parts 0) "<h2" }}
+{{ if $i }}{{ $s = printf "<h2%s" $s }}{{ end }}
+{{ $figures := findRE `(?s)<figure.*?</figure>` $s }}
+{{ $text := $s | replaceRE `(?s)<figure.*?</figure>` "" | replaceRE `<p>\s*</p>` "" }}
+{{ if or $figures (strings.TrimSpace $text) }}
+<section>
+<div>{{ $text | safeHTML }}</div>
+{{ with $figures }}<div class="figures">{{ delimit . "" | safeHTML }}</div>{{ end }}
+</section>
+{{ end }}
+{{ end }}
+{{ with index $parts 1 }}{{ printf `<div class="footnotes"%s` . | safeHTML }}{{ end }}
+</article>
+{{ partial "pager.html" (dict "page" . "pages" .Parent.RegularPages "prev" (T "prevAppendix") "next" (T "nextAppendix")) }}

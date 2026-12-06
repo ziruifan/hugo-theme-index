@@ -1,0 +1,21 @@
+{{/* The home page, and the menu on every other page. */}}
+{{ $page := . }}
+<nav class="index">
+{{ range slice site.Home.Sections site.Home.RegularPages }}{{ with . }}
+<ul>
+{{ range . }}
+<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+{{ with partialCached "cover.html" . .RelPermalink }}{{ $p := partial "photo.html" . }}<span style="--ar:{{ $p.ar }}">{{ partial "img.html" (dict "photo" $p "alt" "" "sizes" (printf "min(70vw, %.0fvh)" (mul 80 $p.ar))) }}</span>{{ end }}</li>
+{{ end }}
+</ul>
+{{ end }}{{ end }}
+{{ if hugo.IsMultilingual }}
+<ul class="langs">
+{{ range site.Home.AllTranslations }}
+{{ $to := . }}
+{{ range $page.AllTranslations }}{{ if eq .Language.Lang $to.Language.Lang }}{{ $to = . }}{{ end }}{{ end }}
+<li><a href="{{ $to.RelPermalink }}" lang="{{ .Language.LanguageCode | default .Language.Lang }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.LanguageName | default .Language.Lang }}</a></li>
+{{ end }}
+</ul>
+{{ end }}
+</nav>

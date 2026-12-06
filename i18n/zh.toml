@@ -1,0 +1,8 @@
+menu = "菜单"
+photo = "照片 {{ . }}"
+closePhoto = "关闭照片"
+prevProject = "上一个项目"
+nextProject = "下一个项目"
+prevAppendix = "上一个附录"
+nextAppendix = "下一个附录"
+appendices = "附录"

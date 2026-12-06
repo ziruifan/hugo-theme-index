@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode | default site.Language.Lang }}" style="--margin:{{ site.Params.margin }}px;--gutter:{{ site.Params.gap }}px;color-scheme:{{ if eq site.Params.colorScheme "auto" }}light dark{{ else }}{{ site.Params.colorScheme }}{{ end }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} – {{ end }}{{ site.Title }}</title>
+{{ with .Description | default site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with partialCached "cover.html" . .RelPermalink }}<meta property="og:image" content="{{ (.Filter images.AutoOrient (images.Process "resize 1200x jpg")).Permalink }}">{{ end }}
+{{ with site.Params.fonts }}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ . }}">
+{{ end }}
+{{ with resources.Get "main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+</head>
+<body>
+<header>
+<a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+{{ if not .IsHome }}
+<button type="button" popovertarget="menu" aria-label="{{ T "menu" }}">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="open" d="M3 9h18M3 15h18"/><path class="close" d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+{{ end }}
+</header>
+{{ if not .IsHome }}<div id="menu" popover>{{ partial "index.html" . }}</div>{{ end }}
+<main>{{ block "main" . }}{{ end }}</main>
+</body>
+</html>

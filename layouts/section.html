@@ -1,0 +1,3 @@
+{{ define "main" }}
+{{ if eq (len .Ancestors) 1 }}{{ partial "category.html" . }}{{ else }}{{ partial "project.html" . }}{{ end }}
+{{ end }}

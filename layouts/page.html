@@ -1,0 +1,5 @@
+{{/* Depth picks the design: content/about, content/category/project, content/category/project/appendix */}}
+{{ define "main" }}
+{{ $depth := len .Ancestors }}
+{{ if eq $depth 1 }}{{ partial "about.html" . }}{{ else if eq $depth 2 }}{{ partial "project.html" . }}{{ else }}{{ partial "appendix.html" . }}{{ end }}
+{{ end }}

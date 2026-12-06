@@ -1,0 +1,55 @@
+{{ with .Resources.ByType "page" }}{{ warnf "%s: rename index.md to _index.md so its appendices are published" $.Path }}{{ end }}
+<div class="intro">
+{{ partial "heading.html" (dict "page" . "date" .Date) }}
+{{ .Content }}
+</div>
+{{ $images := where (.Resources.ByType "image") "MediaType.SubType" "ne" "svg" }}
+{{/* Without `rows`, every photo gets its own row. */}}
+{{ $rows := .Params.rows }}
+{{ if not $rows }}
+  {{ $rows = slice }}
+  {{ range $images }}{{ $rows = $rows | append (dict "photos" .Name) }}{{ end }}
+{{ end }}
+{{ $n := 0 }}
+<div class="photos">
+{{ range $rows }}
+{{ $width := float (strings.TrimSuffix "%" (string (.width | default 100))) }}
+{{ $photos := slice }}
+{{ $sum := 0.0 }}
+{{ range cond (reflect.IsSlice .photos) .photos (slice .photos) }}
+  {{ $name := . }}
+  {{ with $images.Get $name }}
+    {{ $photo := partial "photo.html" . }}
+    {{ $photos = $photos | append (dict "img" . "photo" $photo) }}
+    {{ $sum = add $sum $photo.ar }}
+  {{ else }}
+    {{ warnf "%s: photo %q in rows not found" $.Path $name }}
+  {{ end }}
+{{ end }}
+{{ with $photos }}
+<div class="row" style="width:{{ $width }}%">
+{{ range . }}
+{{ $n = add $n 1 }}
+{{ $ar := .photo.ar }}
+{{ $caption := cond (ne .img.Title .img.Name) .img.Title "" }}
+{{ $alt := .img.Params.alt | default $caption | default (T "photo" $n) }}
+<figure style="--ar:{{ $ar }}">
+<button type="button" class="photo" popovertarget="photo-{{ $n }}">{{ partial "img.html" (dict "photo" .photo "alt" $alt "sizes" (printf "%.0fvw" (div (mul $width $ar) $sum))) }}</button>
+{{ with $caption }}<figcaption>{{ . | $.RenderString }}</figcaption>{{ end }}
+<button type="button" class="lightbox" id="photo-{{ $n }}" popover popovertarget="photo-{{ $n }}" aria-label="{{ T "closePhoto" }}">{{ partial "img.html" (dict "photo" .photo "alt" $alt "sizes" (printf "min(100vw, %.0fvh)" (mul 100 $ar))) }}</button>
+</figure>
+{{ end }}
+</div>
+{{ end }}
+{{ end }}
+</div>
+{{ if and .IsNode (.Param "appendixList") }}{{ with .RegularPages }}
+<section class="appendices">
+<h2>{{ T "appendices" }}</h2>
+<ul>
+{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+{{ end }}
+</ul>
+</section>
+{{ end }}{{ end }}
+{{ partial "pager.html" (dict "page" . "pages" .Parent.Pages "prev" (T "prevProject") "next" (T "nextProject")) }}

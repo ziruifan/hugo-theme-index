@@ -1,0 +1,13 @@
+<h1 class="category">{{ .Title }}</h1>
+<div class="grid">
+{{ range .Pages }}
+{{ $cover := partialCached "cover.html" . .RelPermalink }}
+{{ $p := dict "ar" 1.5 }}
+{{ with $cover }}{{ $p = partial "photo.html" . }}{{ end }}
+<a href="{{ .RelPermalink }}" style="--ar:{{ $p.ar }}">
+<span class="cover">{{ if $cover }}{{ partial "img.html" (dict "photo" $p "alt" "" "sizes" (printf "auto, %.0fpx" (mul 400 $p.ar))) }}{{ end }}</span>
+<span class="caption"><span>{{ .LinkTitle }}</span>{{ if not .Date.IsZero }}<span class="muted">{{ .Date.Format "2006" }}</span>{{ end }}</span>
+</a>
+{{ end }}
+</div>
+{{ with resources.Get "grid.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
