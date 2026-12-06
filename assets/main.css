@@ -185,7 +185,6 @@ body:has(#menu:popover-open) main { display: none; }
 .pager div { display: flex; flex-direction: column; align-items: flex-end; }
 .pager a { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .pager a + a { margin-top: -14px; }
-.pager .next:first-child { margin-top: 30px; } /* keep its place when there is no previous link */
 @media (max-width: 599.98px) {
   .intro, .appendix { padding: 24px var(--side) 28px; }
   .heading h1 { font-size: 24px; }
