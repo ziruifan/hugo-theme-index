@@ -8,7 +8,7 @@ Try it with the example content (the first run takes about a minute while photos
 hugo server -s exampleSite
 ```
 
-## Use it
+## Usage
 
 Put this folder in your site's `themes/` folder and start from `exampleSite/hugo.toml`. Delete its `themesDir` line.
 
@@ -49,6 +49,8 @@ cover: 04.jpg          # photo used in lists; the default is the first one
 resources:             # photo captions
   - src: 01.jpg
     title: Caption
+    params:
+      alt: What the photo shows, for screen readers
 links:                 # About page only
   - name: Instagram
     url: https://www.instagram.com/you
@@ -59,10 +61,6 @@ links:                 # About page only
 Under `[params]` in your `hugo.toml`; the defaults are in this theme's `hugo.toml`: `margin`, `gap`, `colorScheme`, `appendixList`, `fonts`.
 
 Export photos as sRGB JPEGs.
-
-## Example site on GitHub Pages
-
-`.github/workflows/pages.yml` builds `exampleSite` and publishes it on every push to `main`. To turn it on, open the repository's **Settings → Pages** and set **Source** to **GitHub Actions**.
 
 ## License
 

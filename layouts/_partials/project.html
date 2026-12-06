@@ -32,7 +32,9 @@
 {{ $n = add $n 1 }}
 {{ $ar := .photo.ar }}
 {{ $caption := cond (ne .img.Title .img.Name) .img.Title "" }}
-{{ $alt := .img.Params.alt | default $caption | default (T "photo" $n) }}
+{{/* The caption is read out after the photo, so the photo's own text must not repeat it. */}}
+{{ $alt := .img.Params.alt }}
+{{ if or (not $alt) (eq $alt $caption) }}{{ $alt = T "photo" $n }}{{ end }}
 <figure style="--ar:{{ $ar }}">
 <button type="button" class="photo" popovertarget="photo-{{ $n }}">{{ partial "img.html" (dict "photo" .photo "alt" $alt "sizes" (printf "%.0fvw" (div (mul $width $ar) $sum))) }}</button>
 {{ with $caption }}<figcaption>{{ . | $.RenderString }}</figcaption>{{ end }}
@@ -52,4 +54,5 @@
 </ul>
 </section>
 {{ end }}{{ end }}
+{{ with resources.Get "lightbox.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
 {{ partial "pager.html" (dict "page" . "pages" .Parent.Pages "prev" (T "prevProject") "next" (T "nextProject")) }}

@@ -107,13 +107,16 @@ body:has(#menu:popover-open) main { display: none; }
   pointer-events: none;
   transition: opacity 0.25s ease;
 }
-.langs a:not([aria-current]) { color: var(--muted); }
+/* Like the current language, the section you are in stays dark and the others turn grey. */
+.langs a:not([aria-current]),
+.index:has(ul:not(.langs) [aria-current]) ul:not(.langs) a:not([aria-current]) { color: var(--muted); }
+.index a:focus-visible { color: var(--fg) !important; }
 .index a:focus-visible + span { opacity: 1; }
 .index:has(a:focus-visible) ul:not(.langs) a:not(:focus-visible) { color: var(--muted); }
 @media (hover: hover) {
   .index a:hover + span { opacity: 1; }
   .index:has(a:hover) ul:not(.langs) a:not(:hover), .langs:has(a:hover) a { color: var(--muted); }
-  .langs a:hover { color: var(--fg) !important; }
+  .index a:hover { color: var(--fg) !important; }
 }
 @media (max-width: 999.98px) and (orientation: portrait) {
   .index li span { display: none; }
@@ -167,6 +170,7 @@ body:has(#menu:popover-open) main { display: none; }
 .lightbox:popover-open img { scale: 1; }
 @starting-style { .lightbox:popover-open img { scale: 0.98; } }
 :root:has(.lightbox:popover-open) { overflow: hidden; }
+.switching .lightbox, .switching .lightbox img { transition: none !important; }
 .appendices { padding: 48px var(--side) 0; font-size: var(--body); line-height: 1.65; }
 .appendices ul { margin: 0; padding: 0; list-style: none; }
 .pager {
@@ -218,7 +222,6 @@ body:has(#menu:popover-open) main { display: none; }
 .about h1 { margin-bottom: 20px; line-height: normal; }
 .about p { margin: 0 0 16px; }
 .about p.muted { margin: 0; line-height: 1.8; }
-.about p.muted a { text-decoration: none; }
 @media (max-width: 599.98px) {
   .about { padding: 16px var(--side) 48px; }
   .about h1 { font-size: 22px; }

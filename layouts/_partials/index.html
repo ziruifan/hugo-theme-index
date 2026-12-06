@@ -4,7 +4,7 @@
 {{ range slice site.Home.Sections site.Home.RegularPages }}{{ with . }}
 <ul>
 {{ range . }}
-<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+<li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ else if $page.IsDescendant . }} aria-current="true"{{ end }}>{{ .LinkTitle }}</a>
 {{ with partialCached "cover.html" . .RelPermalink }}{{ $p := partial "photo.html" . }}<span style="--ar:{{ $p.ar }}">{{ partial "img.html" (dict "photo" $p "alt" "" "sizes" (printf "min(70vw, %.0fvh)" (mul 80 $p.ar))) }}</span>{{ end }}</li>
 {{ end }}
 </ul>

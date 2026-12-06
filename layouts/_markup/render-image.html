@@ -1,9 +1,10 @@
 {{- $img := .PageInner.Resources.Get .Destination -}}
 {{- $ar := 1.5 -}}
 {{- $p := false -}}
+{{- $alt := cond (eq .PlainText .Title) "" .PlainText -}}
 {{- if and $img (ne $img.MediaType.SubType "svg") }}{{ $p = partial "photo.html" $img }}{{ $ar = $p.ar }}{{ end -}}
 <figure style="--ar:{{ $ar }}">
-{{- if $p }}{{ partial "img.html" (dict "photo" $p "alt" .PlainText "sizes" "(max-width: 1099px) 552px, 720px") }}
-{{- else }}<img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ .Destination | safeURL }}{{ end }}" alt="{{ .PlainText }}" loading="lazy">{{ end -}}
+{{- if $p }}{{ partial "img.html" (dict "photo" $p "alt" $alt "sizes" "(max-width: 1099px) 552px, 720px") }}
+{{- else }}<img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ .Destination | safeURL }}{{ end }}" alt="{{ $alt }}" loading="lazy">{{ end -}}
 {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end -}}
 </figure>
