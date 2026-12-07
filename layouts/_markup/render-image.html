@@ -4,7 +4,7 @@
 {{- $alt := cond (eq .PlainText .Title) "" .PlainText -}}
 {{- if and $img (ne $img.MediaType.SubType "svg") }}{{ $p = partial "photo.html" $img }}{{ $ar = $p.ar }}{{ end -}}
 <figure style="--ar:{{ $ar }}">
-{{- if $p }}{{ partial "img.html" (dict "photo" $p "alt" $alt "sizes" "(max-width: 1099px) 552px, 720px") }}
+{{- if $p }}{{ partial "img.html" (dict "photo" $p "alt" $alt "sizes" "(max-width: 1023.98px) 552px, 720px") }}
 {{- else }}<img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ .Destination | safeURL }}{{ end }}" alt="{{ $alt }}" loading="lazy">{{ end -}}
 {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end -}}
 </figure>

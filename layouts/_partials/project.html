@@ -36,7 +36,7 @@
 {{ $alt := .img.Params.alt }}
 {{ if or (not $alt) (eq $alt $caption) }}{{ $alt = T "photo" $n }}{{ end }}
 <figure style="--ar:{{ $ar }}">
-<button type="button" class="photo" popovertarget="photo-{{ $n }}">{{ partial "img.html" (dict "photo" .photo "alt" $alt "sizes" (printf "%.0fvw" (div (mul $width $ar) $sum))) }}</button>
+<button type="button" class="photo" popovertarget="photo-{{ $n }}">{{ partial "img.html" (dict "photo" .photo "alt" $alt "sizes" (printf "(max-width: 599.98px) 100vw, %.0fvw" (div (mul $width $ar) $sum))) }}</button>
 {{ with $caption }}<figcaption>{{ . | $.RenderString }}</figcaption>{{ end }}
 <button type="button" class="lightbox" id="photo-{{ $n }}" popover popovertarget="photo-{{ $n }}" aria-label="{{ T "closePhoto" }}">{{ partial "img.html" (dict "photo" .photo "alt" $alt "sizes" (printf "min(100vw, %.0fvh)" (mul 100 $ar))) }}</button>
 </figure>

@@ -42,7 +42,7 @@ rows:
     width: 60%
 ```
 
-Photos in a row are sized to share one height and fill the row. `width` is the width of the whole row, 100% if left out. Once you list rows, photos that are not in one are not shown.
+Photos in a row are sized to share one height and fill the row. `width` is the width of the whole row, 100% if left out. Once you list rows, photos that are not in one are not shown. On phones every photo is shown full width, one per line, whatever the rows say; category pages do the same with project covers.
 
 Optional front matter:
 

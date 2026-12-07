@@ -5,7 +5,7 @@
 {{ $p := dict "ar" 1.5 }}
 {{ with $cover }}{{ $p = partial "photo.html" . }}{{ end }}
 <a href="{{ .RelPermalink }}" style="--ar:{{ $p.ar }}">
-<span class="cover">{{ if $cover }}{{ partial "img.html" (dict "photo" $p "alt" "" "sizes" (printf "auto, %.0fpx" (mul 400 $p.ar))) }}{{ end }}</span>
+<span class="cover">{{ if $cover }}{{ partial "img.html" (dict "photo" $p "alt" "" "sizes" (printf "auto, (max-width: 599.98px) 100vw, %.0fpx" (mul 400 $p.ar))) }}{{ end }}</span>
 <span class="caption"><span>{{ .LinkTitle }}</span>{{ if not .Date.IsZero }}<span class="muted">{{ .Date.Format "2006" }}</span>{{ end }}</span>
 </a>
 {{ end }}

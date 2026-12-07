@@ -1,3 +1,8 @@
+/* Screen sizes:
+   phone    under 600px    (max-width: 599.98px)
+   tablet   600-1023px     (max-width: 1023.98px), which phones match too
+   desktop  1024px and up  (min-width: 1024px)
+   The .98 keeps a fractional width such as 599.5px, which zoom can produce, on the smaller side. */
 :root {
   --bg: light-dark(#fff, #0e0e0e);
   --fg: light-dark(#111, #ececec);
@@ -12,8 +17,11 @@
   scrollbar-gutter: stable;
   background: var(--bg);
 }
-@media (max-width: 999.98px) and (orientation: portrait) {
-  :root { --screen: min(100svh, 220vw); }
+@media (max-width: 1023.98px) {
+  :root {
+    --screen: min(100svh, 220vw);
+    --side: max(24px, var(--margin) / 2);
+  }
 }
 @media (max-width: 599.98px) {
   :root {
@@ -118,7 +126,7 @@ body:has(#menu:popover-open) main { display: none; }
   .index:has(a:hover) ul:not(.langs) a:not(:hover), .langs:has(a:hover) a { color: var(--muted); }
   .index a:hover { color: var(--fg) !important; }
 }
-@media (max-width: 999.98px) and (orientation: portrait) {
+@media (max-width: 1023.98px) {
   .index li span { display: none; }
 }
 @media (max-width: 599.98px) {
@@ -133,9 +141,14 @@ body:has(#menu:popover-open) main { display: none; }
 .cover { display: block; background: var(--line); height: var(--h, auto); aspect-ratio: var(--ar); width: 100%; }
 .cover img { height: 100%; object-fit: cover; }
 .caption { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; font-size: 13px; line-height: 1.4; }
+@media (max-width: 1023.98px) {
+  .grid { --row: 260px; }
+}
 @media (max-width: 599.98px) {
   .category { padding: 20px var(--side) 16px; font-size: 22px; }
   .grid { --row: 190px; margin-bottom: 40px; }
+  /* Phones: one cover per line, full width */
+  .grid > a { flex: 0 0 100%; }
 }
 
 /* Project */
@@ -189,6 +202,9 @@ body:has(#menu:popover-open) main { display: none; }
   .intro, .appendix { padding: 24px var(--side) 28px; }
   .heading h1 { font-size: 24px; }
   .photos { gap: 24px; }
+  /* Phones: every photo full width, one per line, whatever the rows say */
+  .row { flex-direction: column; gap: inherit; width: 100% !important; }
+  .row figure { flex: none; }
   .lightbox img { width: min(100%, 100svh * var(--ar)); }
   .appendices { padding-top: 28px; }
   .pager { padding: 28px var(--side) 32px; }
@@ -206,7 +222,7 @@ body:has(#menu:popover-open) main { display: none; }
 .footnotes hr { display: none; }
 .footnotes ol { margin: 0; padding: 1.5em 0 0 1.2em; }
 .footnotes p { margin: 0; }
-@media (min-width: 1100px) {
+@media (min-width: 1024px) {
   .appendix section { grid-template-columns: minmax(0, 552px) minmax(0, 1fr); column-gap: 64px; align-items: start; max-width: none; }
   .figures { display: flex; flex-direction: column; align-items: flex-end; gap: 24px; }
   .appendix figure { margin: 0; width: min(100%, 720px, 0.6 * var(--screen) * var(--ar)); }

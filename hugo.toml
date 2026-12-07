@@ -2,7 +2,7 @@
 min = "0.154.0"
 
 [params]
-margin = 64          # page side margin in px (a quarter of this on phones)
+margin = 64          # page side margin in px (half on tablets, a quarter on phones)
 gap = 16             # space between photos in px (at most 10 on phones)
 colorScheme = "auto" # auto, light or dark
 appendixList = true  # list a project's appendices at the end of its page

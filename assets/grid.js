@@ -3,12 +3,17 @@
 (() => {
   const grid = document.querySelector('.grid');
   const items = [...grid.children].map((el) => ({ el, ar: +el.style.getPropertyValue('--ar') }));
+  const phone = matchMedia('(max-width: 599.98px)'); // phones stack covers full width instead
   let width;
 
   function layout() {
     const w = Math.floor(grid.getBoundingClientRect().width);
     if (w === width) return;
     width = w;
+    if (phone.matches) {
+      items.forEach(({ el }) => { el.style.flex = ''; el.style.removeProperty('--h'); });
+      return;
+    }
     const css = getComputedStyle(grid);
     const gap = parseFloat(css.columnGap);
     const target = parseFloat(css.getPropertyValue('--row'));

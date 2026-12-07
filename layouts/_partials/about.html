@@ -4,5 +4,5 @@
 {{ .Content }}
 {{ with .Params.links }}<p class="muted">{{ range $i, $l := . }}{{ if $i }}<br>{{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</p>{{ end }}
 </div>
-{{ with partialCached "cover.html" . .RelPermalink }}{{ partial "img.html" (dict "photo" (partial "photo.html" .) "alt" $.Title "sizes" "(max-width: 599px) 100vw, 520px") }}{{ end }}
+{{ with partialCached "cover.html" . .RelPermalink }}{{ partial "img.html" (dict "photo" (partial "photo.html" .) "alt" $.Title "sizes" "(max-width: 599.98px) 100vw, 520px") }}{{ end }}
 </div>
