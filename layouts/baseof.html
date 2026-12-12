@@ -9,6 +9,7 @@
 {{ with $description }}<meta name="description" content="{{ . }}">
 <meta property="og:description" content="{{ . }}">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{ partial "favicon.html" . }}
 <meta property="og:title" content="{{ .Title }}">
 <meta property="og:url" content="{{ .Permalink }}">
 {{ with partialCached "cover.html" . .RelPermalink }}<meta property="og:image" content="{{ (.Filter images.AutoOrient (images.Process "resize 1200x jpg")).Permalink }}">{{ end }}

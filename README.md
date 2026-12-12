@@ -58,6 +58,8 @@ links:                 # About page only
     url: https://www.instagram.com/you
 ```
 
+**Favicon:** by default the browser tab shows the first letter of your site name. To use your own, put `favicon.svg`, `favicon.png` or `favicon.ico` in your site's `assets/` folder; a PNG is also used as the home-screen icon on iPhones and iPads.
+
 ## Settings
 
 Under `[params]` in your `hugo.toml`; the defaults are in this theme's `hugo.toml`: `margin`, `gap`, `colorScheme`, `appendixList`, `fonts`.
