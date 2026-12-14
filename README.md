@@ -53,12 +53,13 @@ resources:             # photo captions
     title: Caption
     params:
       alt: What the photo shows, for screen readers
-links:                 # About page only
-  - name: Instagram
+links:                 # About page only, shown as "Instagram: @you"
+  - label: Instagram    # optional text before the link
+    name: "@you"
     url: https://www.instagram.com/you
 ```
 
-**Favicon:** by default the browser tab shows the first letter of your site name. To use your own, put `favicon.svg`, `favicon.png` or `favicon.ico` in your site's `assets/` folder; a PNG is also used as the home-screen icon on iPhones and iPads.
+**Favicon:** by default the browser tab shows the first letter of your site name, in colours that match the browser's light or dark theme. To use your own, put `favicon.svg`, `favicon.png` or `favicon.ico` in your site's `assets/` folder; a PNG is also used as the home-screen icon on iPhones and iPads. To have your own icon follow the browser's theme too, use an SVG with a `@media (prefers-color-scheme: dark)` style inside it.
 
 ## Settings
 

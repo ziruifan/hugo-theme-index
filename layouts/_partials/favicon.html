@@ -7,6 +7,7 @@
 {{/* Placed by its baseline, which is steady across fonts: capitals are about 0.7em tall, so a baseline
      0.35em below the middle centres them. Chinese, Japanese and Korean characters are taller and sit lower. */}}
 {{ $baseline := cond (findRE `[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]` $letter) 47.2 46 }}
-{{ $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#111"/><text x="32" y="%v" fill="#fff" font-family="system-ui, sans-serif" font-size="40" font-weight="700" text-anchor="middle">%s</text></svg>` $baseline $letter }}
+{{/* Dark browsers get the colours inverted, matching the theme's dark mode. */}}
+{{ $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>rect{fill:#111}text{fill:#fff}@media (prefers-color-scheme:dark){rect{fill:#ececec}text{fill:#0e0e0e}}</style><rect width="64" height="64"/><text x="32" y="%v" font-family="system-ui, sans-serif" font-size="40" font-weight="700" text-anchor="middle">%s</text></svg>` $baseline $letter }}
 {{ with resources.FromString (printf "favicon-%s.svg" (md5 $svg | truncate 8 "")) $svg }}<link rel="icon" href="{{ .RelPermalink }}" type="image/svg+xml">{{ end }}
 {{ end }}
